@@ -1,0 +1,92 @@
+# Old Squarespace and moved paths
+/home                                      /                                                         301
+/home/                                     /                                                         301
+/echp                                      /ehcp/                                                    301
+/echp/                                     /ehcp/                                                    301
+/gcse-online-learning-providers            /gcse-online-providers/                                     301
+/gcse-online-learning-providers/           /gcse-online-providers/                                     301
+/london-gcse-a-level-tuition-centre        /london-exam-centre/                                        301
+/london-gcse-a-level-tuition-centre/       /london-exam-centre/                                        301
+/Autumn-exams-2021                         /blog/autumn-exams-2021/                                    301
+/Autumn-exams-2021/                        /blog/autumn-exams-2021/                                    301
+/Dyslexia-exam-centre                      /blog/dyslexia-exam-centre/                                 301
+/Dyslexia-exam-centre/                     /blog/dyslexia-exam-centre/                                 301
+/broadband-and-networks-for-successful-computer-based-exams   /blog/broadband-and-networks-for-successful-computer-based-exams/  301
+/broadband-and-networks-for-successful-computer-based-exams/  /blog/broadband-and-networks-for-successful-computer-based-exams/  301
+/exams-taking-in-the-outdoors              /blog/exams-taking-in-the-outdoors/                         301
+/exams-taking-in-the-outdoors/             /blog/exams-taking-in-the-outdoors/                         301
+/high-court-judgement-for-tutors-and-exams /blog/high-court-judgement-for-tutors-and-exams/            301
+/high-court-judgement-for-tutors-and-exams/ /blog/high-court-judgement-for-tutors-and-exams/           301
+/medical-schools-in-the-caribbean-option   /blog/medical-schools-in-the-caribbean-option/              301
+/medical-schools-in-the-caribbean-option/  /blog/medical-schools-in-the-caribbean-option/              301
+/private-candidates-a-level-and-gcse-ofqual-statistics  /blog/private-candidates-a-level-and-gcse-ofqual-statistics/  301
+/private-candidates-a-level-and-gcse-ofqual-statistics/ /blog/private-candidates-a-level-and-gcse-ofqual-statistics/ 301
+/private-schools-are-deploying-tests-to-produce-their-gcse-results  /blog/private-schools-are-deploying-tests-to-produce-their-gcse-results/  301
+/private-schools-are-deploying-tests-to-produce-their-gcse-results/ /blog/private-schools-are-deploying-tests-to-produce-their-gcse-results/ 301
+/sharp-elbowed-parents-put-pressure-on-teachers-for-exam-results  /blog/sharp-elbowed-parents-put-pressure-on-teachers-for-exam-results/  301
+/sharp-elbowed-parents-put-pressure-on-teachers-for-exam-results/ /blog/sharp-elbowed-parents-put-pressure-on-teachers-for-exam-results/ 301
+/tory-mps-propose-english-school-system-overhaul-and-back-ditching-gcse-exams  /blog/tory-mps-propose-english-school-system-overhaul-and-back-ditching-gcse-exams/  301
+/tory-mps-propose-english-school-system-overhaul-and-back-ditching-gcse-exams/ /blog/tory-mps-propose-english-school-system-overhaul-and-back-ditching-gcse-exams/ 301
+
+# Relative links that omitted the leading slash
+/blog/adhd-and-exams/aqa-exam-centre                                      /aqa-exam-centre/  301
+/blog/cambridge-international-exams-update-feb-2021/aqa-exam-centre       /aqa-exam-centre/  301
+/exam-tutors-london-exam-centre/ocr-exam-centre                           /ocr-exam-centre/  301
+/gcse-exam-centre/aqa-exam-centre                                         /aqa-exam-centre/  301
+/gcse-exam-centre/ocr-exam-centre                                         /ocr-exam-centre/  301
+/high-wycombe-gcse-a-level-tuition-centre/aqa-exam-centre                 /aqa-exam-centre/  301
+/ocr-exam-centre/aqa-exam-centre                                          /aqa-exam-centre/  301
+/our-accreditation/aqa-exam-centre                                        /aqa-exam-centre/  301
+/high-wycombe-gcse-a-level-tuition-centre/private%20candidates%20a%20levels%202021  /ocr-exam-centre/  301
+/blog/computer-based-exams                                                /computer-based-exams/  301
+/blog/computer-based-exams/                                               /computer-based-exams/  301
+
+# Garbled Contentful URLs
+/blog/how-green-are-gcses-and-a-levelshttps://www.theexamhouse.co.uk/blog/how-green-are-gcses-and-a-levels  /blog/how-green-are-gcses-and-a-levels/  301
+/blog/what-is-teacher-standardisation-in-examshttps://www.theexamhouse.co.uk/blog/what-is-teacher-standardisation-in-exams  /blog/what-is-teacher-standardisation-in-exams/  301
+/https://www.theexamhouse.co.uk/blog/private-candidates-a-level-and-gcse-ofqual-statistics  /blog/private-candidates-a-level-and-gcse-ofqual-statistics/  301
+/blog/(https://proctorexam.com/)  https://proctorexam.com/  301
+/aylesbury-gcse-a-level-exam-and-tuition-centre/www.pupilreferralunit.co.uk/  https://www.pupilreferralunit.co.uk/  301
+
+# Renamed or truncated blog slugs with a clear live target
+/blog/100000-more-laptops-for-schools-but-access-is-reduced  /blog/100-000-more-laptops-for-schools-but-access-is-reduced/  301
+/blog/11-plus-13-plus-exams-cancelled-sally-hobbs  /blog/11-plus-and-13-plus-exams-cancelled-sally-hobbs/  301
+/blog/Disruption-coming  /blog/disruption-coming-to-universities-and-a-levels/  301
+/blog/disruption-coming  /blog/disruption-coming-to-universities-and-a-levels/  301
+/blog/autumn-exam-dates-announced  /blog/gcse-and-a-level-2020-autumn-exam-dates-announced/  301
+/blog/cambridge-international-update-feb-2021  /blog/cambridge-international-exams-update-feb-2021/  301
+/blog/cancelling-gcse-and-a-level-exams-in-the-summer-of-2020-lack-of-judgement  /blog/cancelling-gcse-and-a-level-exams-in-the-summer-of-2020-is-a-serious-lack-of/  301
+/blog/consultation-on-how-gcse-as-and-a-level-grades-should-be-awarded-in-summer-2021  /blog/consultation-on-how-gcse-as-and-a-level-grades-should-be-awarded-in-summer/  301
+/blog/coursework-being-removed-for-next-year-a-levels-gcses  /blog/coursework-being-removed-for-next-year-a-levels-and-gcses/  301
+/blog/delaying-2021-gcse-and-a-levels  /blog/delaying-2021-gcse-and-a-levels-exams/  301
+/blog/dubai-to-cambridge-university  /blog/dubai-to-cambridge-university-by-our-exam-tutors/  301
+/blog/echp-exams-gcse-and-a-level  /blog/ehcp-exams/  301
+/blog/exam-timetables  /blog/gcse-and-a-level-exam-timetables/  301
+/blog/gamifying%20revision%20helps%20with%20learning%20GCSE%20and%20A%20levels  /blog/gamifying-revision-helps-with-learning-gcse-and-a-levels/  301
+/blog/gavin-williamson-has-over-played-his-hand-by-cancelling-the-gcse-and-a-levels  /blog/gavin-williamson-has-over-played-his-hand-by-cancelling-gcse-and-a-levels/  301
+/blog/gcse-a-level-exams-touch-us-all  /blog/gcse-and-a-level-exams-touch-us-all/  301
+/blog/gcse-a-levels-cancellation-mistake  /blog/gcse-and-a-levels-cancellation-mistake/  301
+/blog/gcse-sitting-needs-to-change  /blog/gcse-sitting-needs-rethinking/  301
+/blog/guidance-for-private-candidates-and-exams-for-the-summer-2020-from-cambridge-international  /blog/guidance-for-private-candidates-and-exams-for-the-summer-2020-from-cambridge/  301
+/blog/humanities-courses-at-universities  /blog/humanity-courses-at-universities-how-they-will-change/  301
+/blog/levelling-up-through-education-choices  /blog/levelling-up-through-exam-choices/  301
+/blog/mock-exams  /blog/mock-exams-at-the-exam-house/  301
+/blog/ofqual-2021-gcses-a-level-adjustments  /blog/ofqual-2021-gcses-and-a-level-adjustments/  301
+/blog/outside-candidates-discrimination  /blog/outside-gcse-and-a-level-candidates-discrimination/  301
+/blog/possible-solutions-to-this-exam-challenge-of-2021-by-education-policy-institute  /blog/possible-solutions-to-this-exam-challenge-of-2021-by-education-policy/  301
+/blog/sally-collier-ofqual-chief-architect-of-his-exam-mess  /blog/sally-collier-ofqual-chief-architect-of-this-exam-mess/  301
+/blog/summer-2021-provisional-time-table  /blog/summer-2021-provisional-gcse-and-a-level-timetable/  301
+/blog/the-choice-of-taking-gcse-and-a-level-exams-outside-of-school  /blog/the-choice-of-taking-gcse-and-a-level-exams-as-an-outside-candidate/  301
+/blog/the-triple-lock-exam-results-mess  /blog/the-triple-lock-a-level-exam-results-mess/  301
+
+# Slugs that currently contain spaces
+/blog/new%20st-albans-tuition-centre  /blog/new-st-albans-tuition-centre/  301
+/blog/%20private-candidates-in-A-levels  /blog/private-candidates-in-A-levels/  301
+/blog/%20private-candidates-in-a-levels  /blog/private-candidates-in-A-levels/  301
+/blog/private-candidates-in-a-levels  /blog/private-candidates-in-A-levels/  301
+/blog/%20a-new-GCSE-is-born  /blog/a-new-GCSE-is-born/  301
+/blog/%20a-new-gcse-is-born  /blog/a-new-GCSE-is-born/  301
+/blog/Explore%20learning%20went%20from%20%C2%A39%20milion%20profit%20to%20a%20CVA%20in%20a%20little%20more%20than%20a%20year  /blog/Explore-learning-went-from-%C2%A39-milion-profit-to-a-CVA-in-a-little-more-than-a-year/  301
+
+# Broken share buttons that repeated the current path
+/blog/:slug/*  /blog/:slug/  301

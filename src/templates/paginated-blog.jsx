@@ -8,7 +8,7 @@ import SEO from '../components/SEO';
 import { PaginationNav, PaginationLink, PageSelector } from '../components/styles/PaginationNav';
 
 const PaginatedBlog = ({
-  path,
+  location,
   pageContext: { previousPage, nextPage, totalPages, currentPage },
   data: { allContentfulBlogPost: posts },
 }) => {
@@ -16,9 +16,18 @@ const PaginatedBlog = ({
     navigate(event.target.value);
   };
 
+  const isFirstPage = currentPage === 1;
+  const pageTitle = isFirstPage ? 'Exam Blog' : `Exam Blog - Page ${currentPage}`;
+  const pageHeading = isFirstPage ? 'Exam Blog' : `Exam Blog, page ${currentPage}`;
+  const pageDescription = isFirstPage
+    ? 'Exam news, guidance and opinion from The Exam House, a private candidate GCSE and A level exam centre.'
+    : `Exam blog page ${currentPage} of ${totalPages}. News and opinion from The Exam House, a private candidate GCSE and A level exam centre.`;
+
   return (
     <Layout>
-      <SEO title="Exam Blog" canonicalPath={path} />
+      <SEO title={pageTitle} description={pageDescription} location={location} />
+
+      <h1 className="title">{pageHeading}</h1>
 
       <StyledNav>
         {posts.edges.map(({ node: post }) => (
@@ -52,7 +61,9 @@ const PaginatedBlog = ({
 };
 
 PaginatedBlog.propTypes = {
-  path: PropTypes.string.isRequired,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }).isRequired,
   pageContext: PropTypes.shape({
     totalPages: PropTypes.number,
     currentPage: PropTypes.number,

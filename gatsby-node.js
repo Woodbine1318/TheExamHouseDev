@@ -1,5 +1,16 @@
 const path = require('path');
 const fs = require('fs');
+const normalizeSlug = require('./src/utils/normalizeSlug');
+
+const SLUG_NODE_TYPES = new Set(['ContentfulBlogPost', 'ContentfulStandalonePage', 'ContentfulTuitionCentre']);
+
+exports.onCreateNode = ({ node }) => {
+  if (SLUG_NODE_TYPES.has(node.internal.type) && node.slug) {
+    // Contentful slugs occasionally include leading spaces or spaces between words.
+    // eslint-disable-next-line no-param-reassign
+    node.slug = normalizeSlug(node.slug);
+  }
+};
 
 exports.onPostBuild = () => {
   // if (fs.existsSync(path.join(__dirname), 'public/.well-known')) return;

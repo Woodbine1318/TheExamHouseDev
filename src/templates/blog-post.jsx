@@ -8,9 +8,10 @@ import SEO from '../components/SEO';
 import RichTextRenderer from '../components/RichTextRenderer';
 import ContentWrapper from '../components/styles/ContentWrapper';
 import { PaginationNav, PaginationLink } from '../components/styles/PaginationNav';
+import pageDescription from '../utils/pageDescription';
 
 const ContentfulBlogPost = ({
-  path,
+  location,
   pageContext: { next, previous },
   data: {
     site: { siteMetadata: metadata },
@@ -20,8 +21,8 @@ const ContentfulBlogPost = ({
   <Layout>
     <SEO
       title={post.title}
-      description={post.summary?.text}
-      canonicalPath={path}
+      description={pageDescription(post.summary?.text, post.title)}
+      location={location}
       og={{ type: 'article', published_time: post.publishedDate || post.createdAt, tags: post.tags || [] }}
     />
 
@@ -60,7 +61,9 @@ const ContentfulBlogPost = ({
 );
 
 ContentfulBlogPost.propTypes = {
-  path: PropTypes.string.isRequired,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }).isRequired,
   pageContext: PropTypes.shape({
     next: PropTypes.shape({
       slug: PropTypes.string.isRequired,

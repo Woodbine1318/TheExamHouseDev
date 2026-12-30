@@ -5,10 +5,11 @@ import Layout from '../components/Layout';
 import SEO from '../components/SEO';
 import ContentWrapper from '../components/styles/ContentWrapper';
 import RichTextRenderer from '../components/RichTextRenderer';
+import pageDescription from '../utils/pageDescription';
 
-const ContentfulStandalonePage = ({ path, data: { contentfulStandalonePage: page } }) => (
+const ContentfulStandalonePage = ({ location, data: { contentfulStandalonePage: page } }) => (
   <Layout>
-    <SEO title={page.title} description={page.summary.text} canonicalPath={path} />
+    <SEO title={page.title} description={pageDescription(page.summary?.text, page.title)} location={location} />
 
     <h1 className="title">{page.title}</h1>
 
@@ -19,7 +20,9 @@ const ContentfulStandalonePage = ({ path, data: { contentfulStandalonePage: page
 );
 
 ContentfulStandalonePage.propTypes = {
-  path: PropTypes.string.isRequired,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }).isRequired,
   data: PropTypes.shape({
     contentfulStandalonePage: PropTypes.shape({
       id: PropTypes.string.isRequired,

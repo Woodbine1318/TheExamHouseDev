@@ -9,25 +9,33 @@ import SEO from '../components/SEO';
 import PrimaryLink from '../components/styles/PrimaryLink';
 import PhoneIcon from '../images/icons/phone.svg';
 
+const halfColumnSizes = '(min-width: 960px) 448px, (min-width: 768px) 45vw, 40vw';
+const fullWidthSizes = '(min-width: 960px) 928px, calc(100vw - 3.2rem)';
+const logoRowSizes = '(min-width: 768px) 220px, 80vw';
+
 const IndexPage = ({
-  path,
+  location,
   data: {
     site: {
-      siteMetadata: { contactInfo },
+      siteMetadata: { contactInfo, description },
     },
   },
 }) => (
   <Layout>
-    <SEO title="GCSE & A Level Exam Centre" canonicalPath={path} />
+    <SEO title="GCSE & A Level Exam Centre" description={description} location={location} />
 
     <p>
       Telephone:&nbsp;
-      <PrimaryLink href={`tel:${contactInfo.phone}`} aria-label="Call us">
+      <PrimaryLink href={`tel:${contactInfo.phone}`} aria-label={`Call us on ${contactInfo.phone}`}>
         <PhoneIcon />
         {contactInfo.phone}
       </PrimaryLink>
       Exam Centre Mobile:&nbsp;
-      <PrimaryLink block href={`${contactInfo.whatsappLink}`} aria-label="Text us">
+      <PrimaryLink
+        block
+        href={`${contactInfo.whatsappLink}`}
+        aria-label={`Text us on WhatsApp at ${contactInfo.whatsapp}`}
+      >
         <PhoneIcon />
         {contactInfo.whatsapp}
       </PrimaryLink>
@@ -44,13 +52,18 @@ const IndexPage = ({
     <p>Your Private Candidate Exam Centre</p>
 
     <ImageGrid>
-      <StaticImage src="../images/OCR+Exam+Centre+Tutors+and+Exams.png" alt="OCR Exam Centre Tutors and Exams" />
-      <StaticImage src="../images/edexcel+exam+centres.png" alt="edexcel exam centres" />
+      <StaticImage
+        src="../images/OCR+Exam+Centre+Tutors+and+Exams.png"
+        alt="OCR Exam Centre Tutors and Exams"
+        sizes={logoRowSizes}
+      />
+      <StaticImage src="../images/edexcel+exam+centres.png" alt="edexcel exam centres" sizes={logoRowSizes} />
       <StaticImage
         src="../images/Cambridge+International+Exam+Centre.png"
         alt="Cambridge International Exam Centre tutors and exams"
+        sizes={logoRowSizes}
       />
-      <StaticImage src="../images/AQA+Exam+centre.png" alt="AQA Exam Centre tutors and exams" />
+      <StaticImage src="../images/AQA+Exam+centre.png" alt="AQA Exam Centre tutors and exams" sizes={logoRowSizes} />
     </ImageGrid>
 
     <p>
@@ -82,7 +95,7 @@ const IndexPage = ({
       <li>Centre Assessed Grades</li>
     </ul>
 
-    <StaticImage src="../images/Acca+Exam+Centre.png" alt="Acca Exam Centre" width={320} />
+    <StaticImage src="../images/Acca+Exam+Centre.png" alt="Acca Exam Centre" width={320} sizes="320px" />
 
     <h2>
       Exam Tutors for our fast <abbr title="General Certificate of Secondary Education">GCSE</abbr> & A level courses
@@ -101,6 +114,7 @@ const IndexPage = ({
       <StaticImage
         src="../images/Exam+House+Private+Candidate+Exam+centre.jpg"
         alt="Exam house private candidate exam centre"
+        sizes={halfColumnSizes}
       />
 
       <div>
@@ -121,6 +135,7 @@ const IndexPage = ({
       src="../images/Exam+Centre+Exam+House+tutors+and+exams.png"
       alt="Exam Centre Exam House Tutors and Exams"
       width={300}
+      sizes="300px"
     />
 
     <h2>
@@ -128,7 +143,7 @@ const IndexPage = ({
     </h2>
 
     <HalfColumns>
-      <StaticImage src="../images/Exams.jpg" alt="Exams" />
+      <StaticImage src="../images/Exams.jpg" alt="Exams" sizes={halfColumnSizes} />
 
       <div>
         <h2>Full exam services for pupils and candidates at our exam centre. </h2>
@@ -205,6 +220,7 @@ const IndexPage = ({
       <StaticImage
         src="../images/The+Exam+House+GCSE+&+A+level+Exam+Centre+for+Edexcel,+AQA,+OCR+and+Cambridge+International.jpg"
         alt="The Exam House GCSE & A level Exam Centre for Edexcel, AQA, OCR and Cambridge International"
+        sizes={halfColumnSizes}
       />
 
       <div>
@@ -217,8 +233,12 @@ const IndexPage = ({
     </HalfColumns>
 
     <ImageGrid column>
-      <StaticImage src="../images/edexcel+exam+centres.png" alt="EDEXCEL" />
-      <StaticImage src="../images/Cambridge+International+Exam+Centre.png" alt="Cambridge International Exam Centre" />
+      <StaticImage src="../images/edexcel+exam+centres.png" alt="EDEXCEL" sizes={fullWidthSizes} />
+      <StaticImage
+        src="../images/Cambridge+International+Exam+Centre.png"
+        alt="Cambridge International Exam Centre"
+        sizes={fullWidthSizes}
+      />
     </ImageGrid>
 
     <ul className="list-bare">
@@ -236,15 +256,17 @@ const IndexPage = ({
     </ul>
 
     <ImageGrid column>
-      <StaticImage src="../images/AQA+Exam+centre.png" alt="AQA Exam centre" />
-      <StaticImage src="../images/UKRLP+Exam+house.png" alt="UKRLP Exam house" />
-      <StaticImage src="../images/UCAS+Exam+House.png" alt="UCAS Exam House" />
+      <StaticImage src="../images/AQA+Exam+centre.png" alt="AQA Exam centre" sizes={fullWidthSizes} />
+      <StaticImage src="../images/UKRLP+Exam+house.png" alt="UKRLP Exam house" sizes={fullWidthSizes} />
+      <StaticImage src="../images/UCAS+Exam+House.png" alt="UCAS Exam House" sizes={fullWidthSizes} />
     </ImageGrid>
   </Layout>
 );
 
 IndexPage.propTypes = {
-  path: PropTypes.string.isRequired,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }).isRequired,
   data: PropTypes.shape({
     site: PropTypes.shape({
       siteMetadata: PropTypes.shape({
@@ -255,6 +277,7 @@ IndexPage.propTypes = {
           email: PropTypes.string,
           address: PropTypes.string,
         }),
+        description: PropTypes.string,
         socialMedia: PropTypes.shape({
           linkedin: PropTypes.string,
         }),
@@ -274,6 +297,7 @@ export const query = graphql`
   query HomePageQuery {
     site {
       siteMetadata {
+        description
         contactInfo {
           phone
           whatsapp

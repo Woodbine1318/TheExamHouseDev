@@ -23,9 +23,7 @@ const Header = () => {
   return (
     <StyledHeader>
       <nav aria-label="Primary Navigation">
-        <Logo to="/" aria-label="Go to home page">
-          The Exam House
-        </Logo>
+        <Logo to="/">The Exam House</Logo>
 
         <CompactNavigation>
           <MobileMenu>

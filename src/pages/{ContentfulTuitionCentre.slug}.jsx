@@ -5,9 +5,10 @@ import Layout from '../components/Layout';
 import SEO from '../components/SEO';
 import RichTextRenderer from '../components/RichTextRenderer';
 import ContentWrapper from '../components/styles/ContentWrapper';
+import pageDescription from '../utils/pageDescription';
 
 const ContentfulTuitionCentre = ({
-  path,
+  location,
   data: {
     site: {
       siteMetadata: { contactInfo },
@@ -16,7 +17,7 @@ const ContentfulTuitionCentre = ({
   },
 }) => (
   <Layout>
-    <SEO title={centre.name} description={centre.summary.text} canonicalPath={path} />
+    <SEO title={centre.name} description={pageDescription(centre.summary?.text, centre.name)} location={location} />
 
     <ContentWrapper>
       <h1 className="title">{centre.name}</h1>
@@ -36,7 +37,9 @@ const ContentfulTuitionCentre = ({
 );
 
 ContentfulTuitionCentre.propTypes = {
-  path: PropTypes.string.isRequired,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }).isRequired,
   data: PropTypes.shape({
     site: PropTypes.shape({
       siteMetadata: PropTypes.shape({
