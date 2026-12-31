@@ -8,19 +8,26 @@ import { graphql, Link, useStaticQuery } from 'gatsby';
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import youtubeEmbedUrl from '../utils/youtubeEmbedUrl';
+import resolveHref from '../utils/resolveHref';
 
 const richTextConfig = (siteDomain) => ({
   renderNode: {
     [INLINES.HYPERLINK]: ({ data }, children) => {
-      if (data.uri.includes(siteDomain) && !data.uri.includes('mailto')) {
-        const start = data.uri.indexOf(siteDomain);
-        const end = start + siteDomain.length;
-        const url = data.uri.slice(end);
+      const { href, internal } = resolveHref(data.uri, siteDomain);
 
-        return <Link to={url}>{children}</Link>;
+      if (internal) {
+        return <Link to={href}>{children}</Link>;
       }
 
-      return <a href={data.uri}>{children}</a>;
+      if (/^https?:\/\//i.test(href)) {
+        return (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {children}
+          </a>
+        );
+      }
+
+      return <a href={href}>{children}</a>;
     },
     [BLOCKS.EMBEDDED_ASSET]: ({ data: { target } }) => {
       if (target.gatsbyImageData)

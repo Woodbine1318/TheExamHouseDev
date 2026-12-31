@@ -60,7 +60,17 @@ module.exports = {
         accessToken: process.env.CONTENTFUL_ACCESS_TOKEN,
       },
     },
-    'gatsby-plugin-sitemap',
+    {
+      resolve: 'gatsby-plugin-sitemap',
+      options: {
+        serialize: ({ site, allSitePage }) =>
+          allSitePage.edges.map(({ node }) => ({
+            url: `${site.siteMetadata.siteUrl}${node.path.replace(/\s+/g, '-').replace(/\/blog\/-+/g, '/blog/')}`,
+            changefreq: 'daily',
+            priority: 0.7,
+          })),
+      },
+    },
     {
       resolve: `gatsby-plugin-feed`,
       options: {

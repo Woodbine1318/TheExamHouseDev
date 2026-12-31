@@ -3,8 +3,9 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import { Helmet } from 'react-helmet';
 import { useStaticQuery, graphql } from 'gatsby';
+import buildCanonicalUrl from '../utils/canonicalUrl';
 
-const SEO = ({ description, lang, image, canonicalPath, title, og }) => {
+const SEO = ({ description, lang, image, canonicalPath, location, title, og, noindex }) => {
   const {
     site: { siteMetadata: metadata },
   } = useStaticQuery(
@@ -22,8 +23,10 @@ const SEO = ({ description, lang, image, canonicalPath, title, og }) => {
     `,
   );
 
-  const canonicalUrl = `${metadata.siteUrl}${canonicalPath}`;
+  const pathname = (location && location.pathname) || canonicalPath || '/';
+  const canonicalUrl = buildCanonicalUrl(metadata.siteUrl, pathname);
   const isArticleScheme = og.type === 'article';
+  const metaDescription = description || metadata.description;
 
   return (
     <Helmet title={title} titleTemplate={`%s — ${metadata.title}`}>
@@ -31,14 +34,16 @@ const SEO = ({ description, lang, image, canonicalPath, title, og }) => {
 
       <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
 
-      <meta name="description" content={description || metadata.description} />
+      <meta name="description" content={metaDescription} />
+
+      {noindex ? <meta name="robots" content="noindex,follow" /> : null}
 
       <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:type" content={og.type} />
       <meta property="og:site_name" content={metadata.title} />
       <meta property="og:title" content={title || metadata.title} />
-      <meta property="og:description" content={description || metadata.description} />
+      <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={`${metadata.siteUrl}/social-card-large.png`} />
       <meta property="og:image:type" content="image/png" />
       <meta property="og:image:width" content="1200" />
@@ -57,7 +62,7 @@ const SEO = ({ description, lang, image, canonicalPath, title, og }) => {
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:title" content={title || metadata.title} />
       <meta name="twitter:creator" content={metadata.author} />
-      <meta name="twitter:description" content={description || metadata.description} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={`${metadata.siteUrl}${image}`} />
       <meta name="twitter:url" content={canonicalUrl} />
     </Helmet>
@@ -67,9 +72,13 @@ const SEO = ({ description, lang, image, canonicalPath, title, og }) => {
 SEO.propTypes = {
   lang: PropTypes.string,
   canonicalPath: PropTypes.string,
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
+  }),
   title: PropTypes.string.isRequired,
   description: PropTypes.string,
   image: PropTypes.string,
+  noindex: PropTypes.bool,
   og: PropTypes.shape({
     type: PropTypes.oneOf(['website', 'article']),
     published_time: PropTypes.string,
@@ -80,8 +89,10 @@ SEO.propTypes = {
 SEO.defaultProps = {
   lang: 'en',
   canonicalPath: '',
+  location: null,
   description: '',
   image: '/social-card.png',
+  noindex: false,
   og: { type: 'website' },
 };
 

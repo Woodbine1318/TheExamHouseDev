@@ -1,6 +1,22 @@
 import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyles = createGlobalStyle`
+  @font-face {
+    font-family: 'Rubik';
+    font-style: normal;
+    font-weight: 400;
+    font-display: optional;
+    src: url('/fonts/rubik-latin-400-normal.woff2') format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Rubik';
+    font-style: normal;
+    font-weight: 700;
+    font-display: optional;
+    src: url('/fonts/rubik-latin-700-normal.woff2') format('woff2');
+  }
+
   :root {
     --color-black: #000000;
     --color-white: #ffffff;
@@ -149,7 +165,7 @@ export const GlobalStyles = createGlobalStyle`
     height: auto;
     min-height: 100vh;
     overflow-x: hidden;
-    font-family: sans-serif;
+    font-family: var(--font-body), Arial, sans-serif;
     font-size: 62.5%;
     scroll-behavior: smooth;
     text-size-adjust: 100%;
